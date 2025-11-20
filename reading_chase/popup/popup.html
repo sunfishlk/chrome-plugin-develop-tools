@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Time Stats</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-icon">⏱️</div>
+            <h1 class="header-title">Reading Time</h1>
+        </div>
+
+        <!-- Current Page Stats -->
+        <div class="section">
+            <h2 class="section-title">当前页面</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="current-words">--</div>
+                    <div class="stat-label">字数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="current-reading-time">--</div>
+                    <div class="stat-label">阅读时间</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="current-progress">--%</div>
+                    <div class="stat-label">阅读进度</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Stats -->
+        <div class="section">
+            <h2 class="section-title">今日统计</h2>
+            <div class="stats-row">
+                <div class="stat-large">
+                    <div class="stat-value large" id="today-reading-time">0</div>
+                    <div class="stat-label">分钟阅读时长</div>
+                </div>
+                <div class="stat-small">
+                    <div class="stat-value" id="today-articles">0</div>
+                    <div class="stat-label">篇文章</div>
+                </div>
+                <div class="stat-small">
+                    <div class="stat-value" id="today-words">0</div>
+                    <div class="stat-label">总字数</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Overview -->
+        <div class="section">
+            <h2 class="section-title">本周概览</h2>
+            <div class="chart-container">
+                <div class="chart-bar-container">
+                    <div class="chart-bar" data-day="周一">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周一</div>
+                    </div>
+                    <div class="chart-bar" data-day="周二">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周二</div>
+                    </div>
+                    <div class="chart-bar" data-day="周三">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周三</div>
+                    </div>
+                    <div class="chart-bar" data-day="周四">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周四</div>
+                    </div>
+                    <div class="chart-bar" data-day="周五">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周五</div>
+                    </div>
+                    <div class="chart-bar" data-day="周六">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周六</div>
+                    </div>
+                    <div class="chart-bar" data-day="周日">
+                        <div class="bar-fill" data-value="0" style="height: 0%"></div>
+                        <div class="bar-label">周日</div>
+                    </div>
+                </div>
+                <div class="chart-summary">
+                    <span class="summary-text">本周总计: <span id="week-total">0</span> 分钟</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Goals -->
+        <div class="section">
+            <h2 class="section-title">阅读目标</h2>
+            <div class="goal-container">
+                <div class="goal-progress">
+                    <div class="goal-label">每日目标: 30分钟</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="daily-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text"><span id="daily-progress-text">0/30</span> 分钟</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+            <div class="actions">
+                <button class="action-btn primary" id="start-timer">开始计时</button>
+                <button class="action-btn secondary" id="view-history">查看历史</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-text">Chrome Extension Reading Tracker</div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
